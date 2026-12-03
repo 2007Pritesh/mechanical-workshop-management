@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports | Mechanical Workshop Tool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <!-- Print-only Letterhead -->
+      <div class="print-only-header mb-3 pb-2 border-bottom">
+        <h2 class="h4 fw-bold mb-0" id="printWorkshopTitle">Central Mechanical Engineering Workshop</h2>
+        <div class="small text-muted" id="printReportMeta">Workshop Report</div>
+      </div>
+
+      <div class="page-header no-print">
+        <div>
+          <h1 class="page-title">Workshop Reports</h1>
+          <p class="page-subtitle">Generate, filter, print, and export CSV reports for workshop audits and records.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="printReportBtn">
+            <i class="bi bi-printer me-1"></i>Print Report
+          </button>
+          <button type="button" class="btn btn-navy btn-sm" id="exportCsvBtn">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i>Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Report Controls -->
+      <div class="card-panel mb-3 no-print">
+        <div class="card-panel-body py-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+              <label for="reportTypeSelect" class="form-label small fw-semibold mb-1">Report Type</label>
+              <select class="form-select form-select-sm" id="reportTypeSelect">
+                <option value="daily-issue">1. Daily Tool Issue Report</option>
+                <option value="monthly-issue">2. Monthly Tool Issue Report</option>
+                <option value="tool-return">3. Tool Return Report</option>
+                <option value="damaged-tool">4. Damaged Tool Report</option>
+                <option value="missing-tool">5. Missing Tool Report</option>
+                <option value="student-usage">6. Student-Wise Tool Usage Report</option>
+                <option value="complete-inventory">7. Complete Inventory Report</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="reportFromDate" class="form-label small fw-semibold mb-1">From Date</label>
+              <input type="date" class="form-control form-control-sm" id="reportFromDate" />
+            </div>
+            <div class="col-6 col-md-2">
+              <label for="reportToDate" class="form-label small fw-semibold mb-1">To Date</label>
+              <input type="date" class="form-control form-control-sm" id="reportToDate" />
+            </div>
+            <div class="col-md-3">
+              <label for="reportSearchInput" class="form-label small fw-semibold mb-1">Search / Filter</label>
+              <input type="search" class="form-control form-control-sm" id="reportSearchInput" placeholder="Filter rows..." />
+            </div>
+            <div class="col-md-1 d-grid">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="resetReportFiltersBtn" title="Reset Filters">
+                <i class="bi bi-arrow-clockwise"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Row -->
+      <div class="row g-3 mb-3" id="reportSummaryRow"></div>
+
+      <!-- Report Table -->
+      <div class="card-panel">
+        <div class="card-panel-header">
+          <h2 class="card-panel-title" id="reportTableTitle">Report Output</h2>
+          <span class="badge badge-soft-primary" id="reportRowCount">0 Rows</span>
+        </div>
+        <div class="card-panel-body p-0">
+          <div class="table-responsive">
+            <table class="table table-industrial mb-0">
+              <thead id="reportTableHead"></thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/reports.js"></script>
+</body>
+</html>

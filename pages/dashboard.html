@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Mechanical Workshop Tool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="dashboardTitle">Workshop Dashboard</h1>
+          <p class="page-subtitle" id="dashboardSubtitle">Live overview of mechanical tools, issues, returns, and workshop status.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2" id="dashboardQuickActions"></div>
+      </div>
+
+      <!-- Admin / Staff Dashboard Content -->
+      <div id="adminStaffDashboard" class="d-none">
+        <!-- 5 Statistics Cards -->
+        <div class="row g-3 mb-4" id="statsCardsRow"></div>
+
+        <!-- Chart + Recent Activities -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-7">
+            <div class="card-panel h-100">
+              <div class="card-panel-header">
+                <h2 class="card-panel-title"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Tool Availability Chart</h2>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Chart Type">
+                  <button type="button" class="btn btn-outline-primary active" id="chartStatusBtn">Status Overview</button>
+                  <button type="button" class="btn btn-outline-primary" id="chartCategoryBtn">By Category</button>
+                </div>
+              </div>
+              <div class="card-panel-body d-flex flex-column justify-content-center" style="min-height: 310px;">
+                <div style="position: relative; height: 275px; width: 100%;">
+                  <canvas id="toolAvailabilityChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel h-100">
+              <div class="card-panel-header">
+                <h2 class="card-panel-title"><i class="bi bi-clock-history text-primary me-2"></i>Recent Activities</h2>
+                <span class="badge badge-soft-primary">Live Feed</span>
+              </div>
+              <div class="card-panel-body" id="recentActivitiesList" style="max-height: 320px; overflow-y: auto;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overdue Returns + Recently Issued Tools -->
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card-panel h-100 border-danger border-opacity-25">
+              <div class="card-panel-header bg-danger bg-opacity-10">
+                <h2 class="card-panel-title text-danger">
+                  <i class="bi bi-exclamation-octagon-fill me-2"></i>Overdue Returns
+                </h2>
+                <span class="badge bg-danger" id="overdueCountBadge">0</span>
+              </div>
+              <div class="card-panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-industrial mb-0">
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Tool</th>
+                        <th>Due Date</th>
+                        <th>Late</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overdueTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card-panel h-100">
+              <div class="card-panel-header">
+                <h2 class="card-panel-title"><i class="bi bi-box-arrow-up-right text-primary me-2"></i>Recently Issued Tools</h2>
+                <a href="issue-tools.html" class="btn btn-sm btn-outline-primary">View All</a>
+              </div>
+              <div class="card-panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-industrial mb-0">
+                    <thead>
+                      <tr>
+                        <th>Student Name</th>
+                        <th>Tool Name</th>
+                        <th>Qty</th>
+                        <th>Issue Date</th>
+                        <th>Expected Return</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentlyIssuedTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Portal Dashboard Content -->
+      <div id="studentDashboard" class="d-none">
+        <div class="row g-3 mb-4" id="studentStatsRow"></div>
+
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <h2 class="card-panel-title"><i class="bi bi-tools text-primary me-2"></i>My Currently Issued Tools</h2>
+              </div>
+              <div class="card-panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-industrial mb-0">
+                    <thead>
+                      <tr>
+                        <th>Issue ID</th>
+                        <th>Tool Name</th>
+                        <th>Remaining Qty</th>
+                        <th>Issue Date</th>
+                        <th>Expected Return</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentActiveIssuesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card-panel">
+              <div class="card-panel-header">
+                <h2 class="card-panel-title"><i class="bi bi-journal-check text-primary me-2"></i>My Return &amp; Issue History</h2>
+              </div>
+              <div class="card-panel-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-industrial mb-0">
+                    <thead>
+                      <tr>
+                        <th>Issue ID</th>
+                        <th>Tool</th>
+                        <th>Qty</th>
+                        <th>Status / Date</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentHistoryBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

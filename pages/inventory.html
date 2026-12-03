@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Inventory | Mechanical Workshop Tool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <main class="page-content" id="pageMainContent">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Tool Inventory</h1>
+          <p class="page-subtitle">Manage workshop tools, stock quantities, storage racks, and condition status.</p>
+        </div>
+        <div class="d-flex gap-2" id="inventoryHeaderActions"></div>
+      </div>
+
+      <!-- Summary Mini Strip -->
+      <div class="row g-3 mb-3" id="inventorySummaryStrip"></div>
+
+      <!-- Search, Filter & Sort Toolbar -->
+      <div class="card-panel mb-3">
+        <div class="card-panel-body py-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+              <label for="toolSearchInput" class="form-label small fw-semibold mb-1">Search Tools</label>
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" id="toolSearchInput" placeholder="Search by ID, name, or location..." />
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label for="toolCategoryFilter" class="form-label small fw-semibold mb-1">Category</label>
+              <select class="form-select form-select-sm" id="toolCategoryFilter">
+                <option value="ALL">All Categories</option>
+              </select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label for="toolSortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+              <select class="form-select form-select-sm" id="toolSortSelect">
+                <option value="id-asc">Tool ID (A - Z)</option>
+                <option value="name-asc">Tool Name (A - Z)</option>
+                <option value="avail-desc">Available Qty (High - Low)</option>
+                <option value="avail-asc">Available Qty (Low - High)</option>
+                <option value="total-desc">Total Qty (High - Low)</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="clearFiltersBtn">
+                <i class="bi bi-x-circle me-1"></i>Clear
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card-panel">
+        <div class="card-panel-header">
+          <h2 class="card-panel-title"><i class="bi bi-table text-primary me-2"></i>Tool Stock Register</h2>
+          <span class="badge badge-soft-primary" id="inventoryCountBadge">0 Tools</span>
+        </div>
+        <div class="card-panel-body p-0">
+          <div class="table-responsive">
+            <table class="table table-industrial mb-0">
+              <thead>
+                <tr>
+                  <th>Tool ID</th>
+                  <th>Tool Name</th>
+                  <th>Category</th>
+                  <th>Total</th>
+                  <th>Available</th>
+                  <th>Issued</th>
+                  <th>Damaged</th>
+                  <th>Missing</th>
+                  <th>Location</th>
+                  <th>Condition</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Tool Modal -->
+  <div class="modal fade" id="toolFormModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <form id="toolForm" novalidate>
+          <div class="modal-header bg-light">
+            <h5 class="modal-title fw-bold" id="toolModalTitle">Add New Tool</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div id="toolFormErrors" class="alert alert-danger d-none small"></div>
+            <input type="hidden" id="editOriginalToolId" />
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="toolIdInput" class="form-label small fw-semibold">Tool ID *</label>
+                <input type="text" class="form-control" id="toolIdInput" placeholder="e.g. TL-016" required />
+              </div>
+              <div class="col-md-8">
+                <label for="toolNameInput" class="form-label small fw-semibold">Tool Name *</label>
+                <input type="text" class="form-control" id="toolNameInput" placeholder="e.g. Torque Wrench" required />
+              </div>
+              <div class="col-md-6">
+                <label for="toolCategoryInput" class="form-label small fw-semibold">Category *</label>
+                <select class="form-select" id="toolCategoryInput" required>
+                  <option value="">Select category...</option>
+                  <option value="Measuring Instruments">Measuring Instruments</option>
+                  <option value="Hand Tools">Hand Tools</option>
+                  <option value="Cutting Tools">Cutting Tools</option>
+                  <option value="Fastening Tools">Fastening Tools</option>
+                  <option value="Power Tools">Power Tools</option>
+                  <option value="Holding & Clamping">Holding &amp; Clamping</option>
+                  <option value="Machining Accessories">Machining Accessories</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="toolLocationInput" class="form-label small fw-semibold">Storage Location *</label>
+                <input type="text" class="form-control" id="toolLocationInput" placeholder="e.g. Cabinet A-2" required />
+              </div>
+              <div class="col-md-4">
+                <label for="toolTotalQtyInput" class="form-label small fw-semibold">Total Quantity *</label>
+                <input type="number" class="form-control" id="toolTotalQtyInput" min="0" required />
+              </div>
+              <div class="col-md-4">
+                <label for="toolAvailableQtyInput" class="form-label small fw-semibold">Available Quantity *</label>
+                <input type="number" class="form-control" id="toolAvailableQtyInput" min="0" required />
+                <div class="form-text small" id="availableQtyHint">Auto-synced for new tools.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="toolConditionInput" class="form-label small fw-semibold">Tool Condition *</label>
+                <select class="form-select" id="toolConditionInput" required>
+                  <option value="Good">Good</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Needs Maintenance">Needs Maintenance</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="toolDescInput" class="form-label small fw-semibold">Description / Specifications</label>
+                <textarea class="form-control" id="toolDescInput" rows="2" placeholder="Size, range, material, or handling notes..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-navy" id="saveToolBtn">
+              <i class="bi bi-check2-circle me-1"></i>Save Tool
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Tool Details Modal -->
+  <div class="modal fade" id="toolDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header bg-light">
+          <h5 class="modal-title fw-bold" id="detailsModalTitle">Tool Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="toolDetailsBody"></div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/inventory.js"></script>
+</body>
+</html>

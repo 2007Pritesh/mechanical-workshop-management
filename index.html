@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Mechanical Workshop Tool Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="login-page">
+  <div class="login-wrapper">
+    <div class="row g-0">
+      <!-- Left Brand Info Panel -->
+      <div class="col-lg-5 login-brand-panel">
+        <div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="assets/images/logo.svg" alt="Workshop Logo" width="52" height="52" />
+            <div>
+              <h1 class="h5 fw-bold mb-0">MechWork TMS</h1>
+              <small class="text-info">Mechanical Workshop System</small>
+            </div>
+          </div>
+
+          <h2 class="h4 fw-bold mb-3">Digital Workshop Inventory &amp; Tool Tracking</h2>
+          <p class="small text-light opacity-75 mb-4">
+            First-Year Mechanical Engineering PICL Prototype replacing manual paper registers with live tool issuing, partial returns, condition tracking, and instant CSV reports.
+          </p>
+
+          <div class="feature-pill">
+            <i class="bi bi-check2-circle text-info me-2"></i> Real-time inventory &amp; availability tracking
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-arrow-left-right text-info me-2"></i> Tool issue, partial return &amp; overdue alerts
+          </div>
+          <div class="feature-pill">
+            <i class="bi bi-file-earmark-spreadsheet text-info me-2"></i> Printable &amp; CSV workshop reports
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+          <div class="small text-warning">
+            <i class="bi bi-shield-exclamation me-1"></i>
+            <strong>Prototype Notice:</strong> LocalStorage-based login is for academic demonstration only and is not secure for real production deployment.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form Panel -->
+      <div class="col-lg-7 login-form-panel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="h4 fw-bold text-dark mb-1">Workshop Portal Sign In</h2>
+            <p class="text-muted small mb-0">Select your role or enter demonstration credentials below.</p>
+          </div>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="resetDemoLoginBtn" title="Restore sample inventory & accounts">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Demo Data
+          </button>
+        </div>
+
+        <div id="loginAlert" class="alert alert-danger d-none small py-2" role="alert"></div>
+
+        <form id="loginForm" class="mt-3" novalidate>
+          <div class="mb-3">
+            <label for="loginRole" class="form-label fw-semibold small">User Role</label>
+            <select class="form-select" id="loginRole" required>
+              <option value="Administrator">Administrator (Full Access)</option>
+              <option value="Workshop Staff">Workshop Staff (Issue / Return / Reports)</option>
+              <option value="Student">Student (Personal Issued Tools &amp; History)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginUsername" class="form-label fw-semibold small">Username / Student ID</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+              <input type="text" class="form-control" id="loginUsername" placeholder="e.g. admin, staff, or ME2026001" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="loginPassword" class="form-label fw-semibold small">Password</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+              <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+              <button class="btn btn-outline-secondary" type="button" id="togglePwdBtn" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In to Workshop Portal
+          </button>
+        </form>
+
+        <!-- Quick Demo Login Cards -->
+        <div class="mt-4 pt-3 border-top">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="small fw-semibold text-secondary text-uppercase">Quick Demo Accounts (Click to Autofill)</span>
+          </div>
+          <div class="row g-2">
+            <div class="col-sm-4">
+              <button type="button" class="demo-account-btn" data-role="Administrator" data-user="admin" data-pass="admin123">
+                <div class="fw-bold small text-dark"><i class="bi bi-shield-lock text-primary me-1"></i>Administrator</div>
+                <div class="text-muted" style="font-size: 0.75rem;">User: <code>admin</code></div>
+                <div class="text-muted" style="font-size: 0.75rem;">Pass: <code>admin123</code></div>
+              </button>
+            </div>
+            <div class="col-sm-4">
+              <button type="button" class="demo-account-btn" data-role="Workshop Staff" data-user="staff" data-pass="staff123">
+                <div class="fw-bold small text-dark"><i class="bi bi-person-gear text-success me-1"></i>Workshop Staff</div>
+                <div class="text-muted" style="font-size: 0.75rem;">User: <code>staff</code></div>
+                <div class="text-muted" style="font-size: 0.75rem;">Pass: <code>staff123</code></div>
+              </button>
+            </div>
+            <div class="col-sm-4">
+              <button type="button" class="demo-account-btn" data-role="Student" data-user="ME2026001" data-pass="student123">
+                <div class="fw-bold small text-dark"><i class="bi bi-mortarboard text-info me-1"></i>Student</div>
+                <div class="text-muted" style="font-size: 0.75rem;">ID: <code>ME2026001</code></div>
+                <div class="text-muted" style="font-size: 0.75rem;">Pass: <code>student123</code></div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // If already signed in, go straight to dashboard
+      if (StorageService.getSession()) {
+        window.location.href = "pages/dashboard.html";
+        return;
+      }
+
+      const form = document.getElementById("loginForm");
+      const roleSelect = document.getElementById("loginRole");
+      const usernameInput = document.getElementById("loginUsername");
+      const passwordInput = document.getElementById("loginPassword");
+      const alertBox = document.getElementById("loginAlert");
+      const togglePwdBtn = document.getElementById("togglePwdBtn");
+
+      togglePwdBtn.addEventListener("click", () => {
+        const isPwd = passwordInput.type === "password";
+        passwordInput.type = isPwd ? "text" : "password";
+        togglePwdBtn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      });
+
+      document.querySelectorAll(".demo-account-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          roleSelect.value = btn.dataset.role;
+          usernameInput.value = btn.dataset.user;
+          passwordInput.value = btn.dataset.pass;
+          alertBox.classList.add("d-none");
+        });
+      });
+
+      document.getElementById("resetDemoLoginBtn").addEventListener("click", () => {
+        StorageService.resetDemoData();
+        alertBox.className = "alert alert-success small py-2";
+        alertBox.textContent = "Demonstration workshop data & accounts have been reset.";
+        alertBox.classList.remove("d-none");
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alertBox.classList.add("d-none");
+
+        const role = roleSelect.value;
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value;
+
+        const users = StorageService.getUsers();
+        const match = users.find(
+          (u) =>
+            u.username.toLowerCase() === username.toLowerCase() &&
+            u.password === password &&
+            u.role === role
+        );
+
+        if (!match) {
+          alertBox.className = "alert alert-danger small py-2";
+          alertBox.textContent = "Invalid username, password, or role selected. Try one of the quick demo accounts below.";
+          alertBox.classList.remove("d-none");
+          return;
+        }
+
+        StorageService.setSession({
+          username: match.username,
+          name: match.name,
+          role: match.role,
+          department: match.department,
+          studentId: match.studentId || ""
+        });
+
+        window.location.href = "pages/dashboard.html";
+      });
+    })();
+  </script>
+</body>
+</html>
